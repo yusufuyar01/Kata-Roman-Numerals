@@ -12,14 +12,23 @@ _SYMBOL_VALUES: dict[str, int] = {
 
 
 def convert(roman: str) -> int:
-    """Büyükten küçüğe dizilmiş Roma sembollerini toplayarak tam sayıya çevirir.
+    """Roma rakamını soldan sağa tarayarak tam sayıya çevirir.
 
-    Tek sembol de geçerlidir: I, V, X, L, C, D ve M.
+    Sembol kendinden sonrakinden küçükse çıkarılır, değilse eklenir.
+    Böylece IV, IX, XL, XC, CD ve CM çıkarma çiftleri de çözülür.
 
     Args:
-        roman: Azalan sırada Roma sembolleri.
+        roman: Roma sayısı.
 
     Returns:
-        Sembollerin toplamı.
+        Karşılık gelen tam sayı.
     """
-    return sum(_SYMBOL_VALUES[symbol] for symbol in roman)
+    total = 0
+    last_index = len(roman) - 1
+    for index, symbol in enumerate(roman):
+        value = _SYMBOL_VALUES[symbol]
+        if index < last_index and value < _SYMBOL_VALUES[roman[index + 1]]:
+            total -= value
+        else:
+            total += value
+    return total

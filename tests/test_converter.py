@@ -69,3 +69,29 @@ class TestStory2Additive:
     )
     def test_extra_examples(self, roman: str, expected: int) -> None:
         assert convert(roman) == expected
+
+
+class TestStory3Subtractive:
+    """Küçük sembol büyük sembolden önce gelince çıkarır."""
+
+    @pytest.mark.parametrize(
+        ("roman", "expected"),
+        [
+            ("IV", 4),
+            ("IX", 9),
+            ("XL", 40),
+            ("XC", 90),
+        ],
+    )
+    def test_customer_examples(self, roman: str, expected: int) -> None:
+        assert convert(roman) == expected
+
+    @pytest.mark.parametrize(
+        ("roman", "expected"),
+        [
+            ("CD", 400),
+            ("CM", 900),
+        ],
+    )
+    def test_other_legal_pairs(self, roman: str, expected: int) -> None:
+        assert convert(roman) == expected
