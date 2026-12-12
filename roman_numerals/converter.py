@@ -12,14 +12,14 @@ _SYMBOL_VALUES: dict[str, int] = {
 
 
 def convert(roman: str) -> int:
-    """Tek bir Roma sembolünü tam sayıya çevirir.
+    """Büyükten küçüğe dizilmiş Roma sembollerini toplayarak tam sayıya çevirir.
 
-    Şu an yalnızca I, V, X, L, C, D ve M desteklenir.
+    Tek sembol de geçerlidir: I, V, X, L, C, D ve M.
 
     Args:
-        roman: Tek karakterlik Roma sembolü.
+        roman: Azalan sırada Roma sembolleri.
 
     Returns:
-        Sembolün tam sayı değeri.
+        Sembollerin toplamı.
     """
-    return _SYMBOL_VALUES[roman]
+    return sum(_SYMBOL_VALUES[symbol] for symbol in roman)
