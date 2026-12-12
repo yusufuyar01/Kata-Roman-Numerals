@@ -2,7 +2,7 @@
 
 import pytest
 
-from roman_numerals import convert
+from roman_numerals import InvalidRomanNumeralError, convert, to_roman
 
 
 class TestStory1SingleDigit:
@@ -146,3 +146,162 @@ class TestStory4Combined:
     )
     def test_extra_examples(self, roman: str, expected: int) -> None:
         assert convert(roman) == expected
+
+
+class TestToRoman:
+    """Tam sayıdan kanonik Roma yazımı üretir."""
+
+    @pytest.mark.parametrize(
+        ("number", "expected"),
+        [
+            (1, "I"),
+            (4, "IV"),
+            (9, "IX"),
+            (40, "XL"),
+            (90, "XC"),
+            (400, "CD"),
+            (444, "CDXLIV"),
+            (900, "CM"),
+            (1994, "MCMXCIV"),
+            (2024, "MMXXIV"),
+            (3999, "MMMCMXCIX"),
+            (4000, "MMMM"),
+            (4500, "MMMMD"),
+            (4999, "MMMMCMXCIX"),
+        ],
+    )
+    def test_canonical_forms(self, number: int, expected: str) -> None:
+        assert to_roman(number) == expected
+
+    @pytest.mark.parametrize("number", [0, 5000])
+    def test_out_of_range(self, number: int) -> None:
+        with pytest.raises(InvalidRomanNumeralError, match="1 ile 4999"):
+            to_roman(number)
+
+
+class TestStory5Invalid:
+    """Geçersiz girdide anlaşılır bir hata fırlatır."""
+
+    @pytest.mark.parametrize(
+        "roman",
+        [
+            "A",
+            "B",
+            "E",
+            "F",
+            "G",
+            "H",
+            "J",
+            "K",
+            "N",
+            "O",
+            "P",
+            "Q",
+            "R",
+            "S",
+            "T",
+            "U",
+            "W",
+            "Y",
+            "Z",
+            "a",
+            "b",
+            "e",
+            "f",
+            "g",
+            "h",
+            "ABC",
+            "X1",
+            "IIII5",
+            "X I",
+        ],
+    )
+    def test_invalid_characters(self, roman: str) -> None:
+        with pytest.raises(
+            InvalidRomanNumeralError,
+            match="Yalnızca I, V, X, L, C, D ve M",
+        ):
+            convert(roman)
+
+    @pytest.mark.parametrize("roman", ["", " ", "   ", "\n", "\t"])
+    def test_blank_input(self, roman: str) -> None:
+        with pytest.raises(InvalidRomanNumeralError, match="boş olamaz"):
+            convert(roman)
+
+    @pytest.mark.parametrize(
+        ("value", "type_name"),
+        [
+            (None, "NoneType"),
+            (14, "int"),
+            (3.14, "float"),
+            (["X"], "list"),
+        ],
+    )
+    def test_non_string(self, value: object, type_name: str) -> None:
+        with pytest.raises(
+            InvalidRomanNumeralError,
+            match=f"metin olmalıdır, {type_name} verildi",
+        ):
+            convert(value)  # type: ignore[arg-type]
+
+    @pytest.mark.parametrize(
+        ("roman", "canonical"),
+        [
+            ("IIII", "IV"),
+            ("VIIII", "IX"),
+            ("XXXX", "XL"),
+            ("CCCC", "CD"),
+            ("VV", "X"),
+            ("LL", "C"),
+            ("DD", "M"),
+            ("IL", "XLIX"),
+            ("IC", "XCIX"),
+            ("ID", "CDXCIX"),
+            ("IM", "CMXCIX"),
+            ("XD", "CDXC"),
+            ("XM", "CMXC"),
+            ("VX", "V"),
+            ("LC", "L"),
+            ("DM", "D"),
+            ("IIV", "V"),
+            ("IXIX", "XVIII"),
+            ("XCX", "C"),
+            ("IVI", "V"),
+        ],
+    )
+    def test_non_canonical(self, roman: str, canonical: str) -> None:
+        with pytest.raises(
+            InvalidRomanNumeralError,
+            match=f"Kanonik biçim '{canonical}'",
+        ):
+            convert(roman)
+
+    def test_five_thousands_are_out_of_range(self) -> None:
+        with pytest.raises(InvalidRomanNumeralError, match="1 ile 4999"):
+            convert("MMMMM")
+
+    @pytest.mark.parametrize(
+        ("roman", "expected"),
+        [
+            ("xiv", 14),
+            ("Xiv", 14),
+            ("  XIV  ", 14),
+            (" mmxxiv ", 2024),
+            ("I", 1),
+            ("MMMM", 4000),
+            ("MMMMD", 4500),
+            ("MMMCMXCIX", 3999),
+            ("MMMMCMXCIX", 4999),
+        ],
+    )
+    def test_accepted_forms(self, roman: str, expected: int) -> None:
+        assert convert(roman) == expected
+
+
+class TestRoundTripAll:
+    """1 ile 4999 arasındaki her değer kendi Roma yazımına dönmelidir."""
+
+    def test_every_value_round_trips(self) -> None:
+        for number in range(1, 5000):
+            roman = to_roman(number)
+            assert convert(roman) == number, f"{number} -> {roman}"

@@ -26,6 +26,6 @@ pytest
 - [x] 2. Toplamalı Roma sayıları. Story metnindeki "XII = 13" yazım hatasıdır; doğru eşleme `XII` = 12, `XIII` = 13.
 - [x] 3. Çıkarmalı Roma sayıları: IV=4, IX=9, XL=40, XC=90, CD=400, CM=900
 - [x] 4. Toplamalı ve çıkarmalı bir arada. Story metnindeki "MCMXCVII = 1998" yazım hatasıdır; `MCMXCVII` = 1997, `MCMXCVIII` = 1998.
-- [ ] 5. Geçersiz girdiler
+- [x] 5. Geçersiz girdiler `InvalidRomanNumeralError` fırlatır. Müşteri isteğiyle geçerli aralık standart 3999 yerine 1–4999'dur; `MMMM` = 4000 geçerlidir.
 
-Komut satırı arayüzü ve ayrıntılı geçersiz girdi kuralları ilgili adımlar bitince eklenecek.
+Komut satırı arayüzü sonraki adımda eklenecek. Küçük harf ve baştaki/sondaki boşluk kabul edilir. Kanonik olmayan yazım, doğru biçimi söyleyen bir hata verir.
