@@ -22,7 +22,7 @@ pytest
 
 ## Story durumu
 
-- [ ] 1. Tek haneli Roma sayıları: I, V, X, L, C, D, M
+- [x] 1. Tek haneli Roma sayıları: I=1, V=5, X=10, L=50, C=100, D=500, M=1000
 - [ ] 2. Toplamalı Roma sayıları
 - [ ] 3. Çıkarmalı Roma sayıları
 - [ ] 4. Toplamalı ve çıkarmalı bir arada
