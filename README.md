@@ -1,0 +1,31 @@
+# Roman Numerals
+
+Çocuğun okul ödevindeki Roma rakamlarını kontrol etmek için Roma sayısını tam sayıya çevirir.
+
+Ana fonksiyon: `convert(roman: str) -> int`
+
+## Kurulum
+
+Python 3.10 veya üzeri gerekir. Çalışma zamanı bağımlılığı yoktur.
+
+```bash
+pip install -r requirements-dev.txt
+```
+
+## Testler
+
+Proje kökünden:
+
+```bash
+pytest
+```
+
+## Story durumu
+
+- [ ] 1. Tek haneli Roma sayıları: I, V, X, L, C, D, M
+- [ ] 2. Toplamalı Roma sayıları
+- [ ] 3. Çıkarmalı Roma sayıları
+- [ ] 4. Toplamalı ve çıkarmalı bir arada
+- [ ] 5. Geçersiz girdiler
+
+Komut satırı arayüzü ve ayrıntılı geçersiz girdi kuralları ilgili adımlar bitince eklenecek.
