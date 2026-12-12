@@ -95,3 +95,54 @@ class TestStory3Subtractive:
     )
     def test_other_legal_pairs(self, roman: str, expected: int) -> None:
         assert convert(roman) == expected
+
+
+class TestStory4Combined:
+    """Toplamalı ve çıkarmalı yazımları birlikte çözer."""
+
+    @pytest.mark.parametrize(
+        ("roman", "expected"),
+        [
+            ("XLVI", 46),
+            ("XCVIII", 98),
+            ("CDXLVI", 446),
+            ("MCMXCVII", 1997),
+            ("MCMXCVIII", 1998),
+        ],
+    )
+    def test_customer_examples(self, roman: str, expected: int) -> None:
+        assert convert(roman) == expected
+
+    @pytest.mark.parametrize(
+        ("roman", "expected"),
+        [
+            ("XIV", 14),
+            ("XLII", 42),
+            ("XCIX", 99),
+            ("MCMXCIV", 1994),
+            ("MMXXIV", 2024),
+            ("MMMCMXCIX", 3999),
+        ],
+    )
+    def test_acceptance_examples(self, roman: str, expected: int) -> None:
+        assert convert(roman) == expected
+
+    @pytest.mark.parametrize(
+        ("roman", "expected"),
+        [
+            ("MMMMCMXCIX", 4999),
+        ],
+    )
+    def test_upper_bound(self, roman: str, expected: int) -> None:
+        assert convert(roman) == expected
+
+    @pytest.mark.parametrize(
+        ("roman", "expected"),
+        [
+            ("XLIX", 49),
+            ("CDXLIV", 444),
+            ("MCMXCIX", 1999),
+        ],
+    )
+    def test_extra_examples(self, roman: str, expected: int) -> None:
+        assert convert(roman) == expected
