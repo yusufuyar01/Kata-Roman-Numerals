@@ -28,4 +28,14 @@ pytest
 - [x] 4. Toplamalı ve çıkarmalı bir arada. Story metnindeki "MCMXCVII = 1998" yazım hatasıdır; `MCMXCVII` = 1997, `MCMXCVIII` = 1998.
 - [x] 5. Geçersiz girdiler `InvalidRomanNumeralError` fırlatır. Müşteri isteğiyle geçerli aralık standart 3999 yerine 1–4999'dur; `MMMM` = 4000 geçerlidir.
 
-Komut satırı arayüzü sonraki adımda eklenecek. Küçük harf ve baştaki/sondaki boşluk kabul edilir. Kanonik olmayan yazım, doğru biçimi söyleyen bir hata verir.
+Küçük harf ve baştaki/sondaki boşluk kabul edilir. Kanonik olmayan yazım, doğru biçimi söyleyen bir hata verir.
+
+## Komut satırı
+
+```bash
+python -m roman_numerals MCMXCIV
+```
+
+Çıktı `1994` olur. Hatalı girdide program çökmez; mesaj `Hata:` ile yazılır ve çıkış kodu 1 döner.
+
+Argümansız çalıştırılırsa her satırda bir Roma sayısı ister. `q` ile çıkar.
